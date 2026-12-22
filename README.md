@@ -1,3 +1,8 @@
-This project part of course: Agentic AI – Build Multi-Agent Automation Workflows using AutoGen Framework.
+This project part of course: Agentic AI – Build Multi-Agent Automation Workflows.
 
 
+Steps
+create virtual env and install requirements.txt
+
+Environment-variables
+Create a .env file and add the following environment variables OPENAI_API_KEY

@@ -1,0 +1,33 @@
+Algebra Learnings:
+
+1. **Basic Concepts**
+   - Understand variables, constants, and coefficients.
+   - Learn about expressions and equations.
+
+2. **Solving Equations**
+   - Learn how to solve linear equations.
+   - Practice with different types of equations (one-variable, two-variable).
+
+3. **Functions**
+   - Understand the concept of a function.
+   - Learn how to interpret function notation.
+
+4. **Inequalities**
+   - Learn to solve and graph inequalities.
+   - Understand how to work with compound inequalities.
+
+5. **Factoring**
+   - Learn how to factor polynomials.
+   - Understand the difference between common factors and grouping.
+
+6. **Quadratic Equations**
+   - Learn the quadratic formula.
+   - Understand how to complete the square and solve quadratics.
+
+7. **Graphs**
+   - Learn to plot equations on a graph.
+   - Understand the relationship between equations and their graphs.
+
+8. **Word Problems**
+   - Practice translating word problems into algebraic equations.
+   - Learn different strategies for solving word problems.
