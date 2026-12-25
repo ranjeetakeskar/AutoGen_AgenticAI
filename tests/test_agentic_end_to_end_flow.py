@@ -145,24 +145,24 @@ async def test_scenario1(model_client):
 
     try:
         task_result = await Console(team.run_stream(task=f"""
-Execute the sequential user registration process.
-
-STEP 1 - DatabaseAgent (FIRST):
-Get random registration data from the database tables and format it clearly.
-
-STEP 2 - APIAgent:
-Call the registration API, wait for its response, then call the login API.
-Use the database data for name, phone, occupation and gender only.
-Register and log in with this email: {email}
-API contract:
-{api_contract}
-
-STEP 3 - ExcelAgent:
-Save the successfully registered user's details to this Excel file: {EXCEL_PATH}
-Use the sheet RegistrationData. The registration date and time is {now}.
-
-Each agent must finish its work before the next one begins.
-"""))
+        Execute the sequential user registration process.
+        
+        STEP 1 - DatabaseAgent (FIRST):
+        Get random registration data from the database tables and format it clearly.
+        
+        STEP 2 - APIAgent:
+        Call the registration API, wait for its response, then call the login API.
+        Use the database data for name, phone, occupation and gender only.
+        Register and log in with this email: {email}
+        API contract:
+        {api_contract}
+        
+        STEP 3 - ExcelAgent:
+        Save the successfully registered user's details to this Excel file: {EXCEL_PATH}
+        Use the sheet RegistrationData. The registration date and time is {now}.
+        
+        Each agent must finish its work before the next one begins.
+        """))
     finally:
         await factory.close()
 
