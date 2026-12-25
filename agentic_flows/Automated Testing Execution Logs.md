@@ -13,6 +13,19 @@ Dec 23, 2026 · @rkeskar
 1. **CRD-4, search returns nothing (To Do):** ❌ Not reproduced. Searching “Brocolli” returned Brocolli - 1 Kg.
 2. **CRD-3, coupon code invalid (Done):** ✅ Fix verified. The code applied with a 10% discount, taking ₹120 to ₹108.
 
+## 🔁 End-to-end execution sequence
+
+This is how the current script works. Steps 6 to 8 (Jira posting) are not part of the execution log below.
+
+Team coordination: A RoundRobinGroupChat runs BugAnalyst and AutomationAgent in turn.
+Bug retrieval: BugAnalyst retrieves the 5 most recent CRD bugs from Jira.
+Test design: BugAnalyst identifies the affected features and writes a numbered smoke test.
+Execution: AutomationAgent runs the test in the browser using Playwright MCP.
+Validation: AutomationAgent compares the page with the expected results and reports PASS or FAIL.
+Approval: The script asks Post these results to Jira? (y/n).
+Reporting: On y, JiraReporter adds results to the related tickets.
+Completion: JiraReporter lists the changed tickets and the script closes.
+
 ## 📋 Execution log
 
 | Step | Agent | Action | Observed | Status |

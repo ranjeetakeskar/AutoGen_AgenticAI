@@ -22,6 +22,7 @@ async def main():
             "-e", f"JIRA_USERNAME={os.getenv('JIRA_USERNAME')}",
             "-e", f"JIRA_API_TOKEN={os.getenv('JIRA_API_TOKEN')}",
             "-e", f"JIRA_PROJECTS_FILTER={os.getenv('JIRA_PROJECTS_FILTER')}",
+            "-e", "ENABLED_TOOLS=jira_search,jira_get_issue",  # read-only
             "ghcr.io/sooperset/mcp-atlassian:latest",
         ],
         read_timeout_seconds=60,
@@ -83,11 +84,41 @@ async def main():
             termination_condition=termination,
         )
 
-        await Console(team.run_stream(task=(
+        result = await Console(team.run_stream(task=(
             "BugAnalyst: search for recent bugs in the CRD project and design a stable smoke test "
             "using real URLs such as https://rahulshettyacademy.com/seleniumPractise/#/\n"
             "AutomationAgent: once the plan is ready, execute it using Playwright MCP."
         )))
+
+        # --- Post results to Jira, only after approval ---
+        replies = {m.source: m.content for m in result.messages if m.type == "TextMessage"}
+        report = replies.get("AutomationAgent", "")
+
+        if "TESTING COMPLETE" not in report:
+            print("No completed report, so nothing to post.")
+        elif input("Post these results to Jira? (y/n) ").strip().lower() == "y":
+            tools = "jira_search,jira_get_issue,jira_add_comment,jira_create_issue"
+            args = jira_params.args[:-1] + ["-e", f"ENABLED_TOOLS={tools}", jira_params.args[-1]]
+            reporter_params = StdioServerParams(command="docker", args=args,
+                                                read_timeout_seconds=60)
+
+            async with McpWorkbench(reporter_params) as reporter_wb:
+                reporter = AssistantAgent(
+                    name="JiraReporter",
+                    model_client=model,
+                    workbench=reporter_wb,
+                    max_tool_iterations=15,
+                    reflect_on_tool_use=True,
+                    system_message="""
+                        You record smoke test results in Jira project CRD.
+                        1. For each bug key in the test plan, add one comment with the steps,
+                           PASS or FAIL, and what was observed in the report.
+                        2. For a failure with no bug key, search for an existing ticket first.
+                           Create a Bug only if none matches.
+                        Use only facts from the plan and report. List the ticket keys you changed.
+                    """)
+                await Console(reporter.run_stream(
+                    task=f"TEST PLAN:\n{replies.get('BugAnalyst', '')}\n\nREPORT:\n{report}"))
 
     await model.close()
 
